@@ -1,7 +1,7 @@
 # cross-sse
 
-[&#91;npm&#93;(https://img.shields.io/npm/v/cross-sse.svg)](https://www.npmjs.com/package/cross-sse)
-[&#91;License: MIT&#93;(https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![npm](https://img.shields.io/npm/v/cross-sse.svg)](https://www.npmjs.com/package/cross-sse)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 > 跨端 Server-Sent Events 客户端：浏览器 / H5 / 微信小程序统一 API，专为 AI 流式对话场景设计。
 >
@@ -113,6 +113,11 @@ const parser = new SseParser((msg) => {
   console.log(msg.event, msg.data)
 })
 
+// 微信小程序等环境可传入自定义 decoder
+const parser2 = new SseParser((msg) => { /* ... */ }, {
+  decoder: new TextDecoder('utf-8'),
+})
+
 parser.feed(new Uint8Array([/* 字节块 1 */]))
 parser.feed(new Uint8Array([/* 字节块 2 */]))
 // ...
@@ -134,6 +139,8 @@ parser.reset() // 中止或重连时清空内部状态
 | `onError` | `(err: SseError) => void` | 出错（终态） |
 | `decoder` | `{ decode(input?: Uint8Array): string }` | 自定义文本解码器 |
 
+> 注：当前内置策略（web / weapp）在 `abort()` 后静默结束，不会触发 `onError`。
+
 ### `SseMessage`
 
 ```ts
@@ -152,8 +159,6 @@ class SseError extends Error {
   code:
     | 'NETWORK_ERROR'
     | 'BAD_STATUS'
-    | 'BAD_CONTENT_TYPE'
-    | 'ABORTED'
     | 'PARSE_ERROR'
     | 'UNSUPPORTED_PLATFORM'
 }
@@ -177,6 +182,26 @@ interface SseHandle {
 | 中止 | 只能 close | AbortController | abort |
 | 后台 tab 保持 | 依赖浏览器 | 默认开启 | n/a |
 | 微信小程序 | ❌ | ❌ | ✅ |
+
+## 开发
+
+```bash
+# 安装依赖
+bun install
+
+# 运行测试
+bun test
+
+# 构建库 + 类型声明
+bun run prepublishOnly
+```
+
+## 发布
+
+```bash
+bun run prepublishOnly
+npm publish --registry https://registry.npmjs.org/
+```
 
 ## 实战来源
 

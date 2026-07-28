@@ -1,6 +1,6 @@
 {
   "name": "cross-sse",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cross-platform Server-Sent Events client for browsers and WeChat Mini Program. 跨端 SSE 客户端，支持浏览器和微信小程序。",
   "keywords": [
     "sse",
