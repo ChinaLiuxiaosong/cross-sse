@@ -1,0 +1,84 @@
+{
+  "name": "cross-sse",
+  "version": "0.1.0",
+  "description": "Cross-platform Server-Sent Events client for browsers and WeChat Mini Program. 跨端 SSE 客户端，支持浏览器和微信小程序。",
+  "keywords": [
+    "sse",
+    "server-sent-events",
+    "event-source",
+    "wechat-miniprogram",
+    "weapp",
+    "streaming",
+    "ai-chat",
+    "fetch"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./weapp": {
+      "types": "./dist/weapp-entry.d.ts",
+      "import": "./dist/weapp-entry.mjs",
+      "require": "./dist/weapp-entry.cjs"
+    },
+    "./manual": {
+      "types": "./dist/manual.d.ts",
+      "import": "./dist/manual.mjs",
+      "require": "./dist/manual.cjs"
+    },
+    "./parser": {
+      "types": "./dist/parser.d.ts",
+      "import": "./dist/parser.mjs",
+      "require": "./dist/parser.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:lib": "tsup",
+    "build:types": "tsup --dts-only",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "bun run build:lib && bun run build:types"
+  },
+  "peerDependencies": {
+    "@microsoft/fetch-event-source": "^2.0.1"
+  },
+  "peerDependenciesMeta": {
+    "@microsoft/fetch-event-source": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@microsoft/fetch-event-source": "^2.0.1",
+    "@types/bun": "latest",
+    "@types/node": "^20.0.0",
+    "miniprogram-api-typings": "^4.0.7",
+    "tsup": "^8.5.1",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "license": "MIT",
+  "author": "Liu Xiaosong <1027689943@qq.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChinaLiuxiaosong/cross-sse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ChinaLiuxiaosong/cross-sse/issues"
+  },
+  "homepage": "https://github.com/ChinaLiuxiaosong/cross-sse#readme",
+  "engines": {
+    "node": ">=18"
+  }
+}
